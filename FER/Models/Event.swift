@@ -5,16 +5,18 @@ struct Event: Identifiable {
     let title: String
     let description: String
     let location: String
-    let address: String
+    var address: String?
     let dateTime: Date
-    let endDateTime: Date
+    var endDateTime: Date?
     let cost: String
     let registerLink: String
     var likes: Int = 0
     var hasLiked: Bool = false
+    var isInterested: Bool = false
+    var peopleInterested: Int = 0
     let photo: String
     let createdAt: Date
-    let updatedAt: Date
+    var updatedAt: Date?
     let audiences: Set<String>
     let levels: Set<String>
 }

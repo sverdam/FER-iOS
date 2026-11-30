@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PublicacionDetalle: View {
-    var viewModel: PostViewModel
+    @ObservedObject var viewModel: PostVM //SE CAMBIO PARA STRAPI
     let postId: Int
 
     @Environment(\.dismiss) private var dismiss
@@ -194,5 +194,5 @@ struct PublicacionDetalle: View {
 }
 
 #Preview {
-    PublicacionDetalle(viewModel: PostViewModel(), postId: 1)
+    PublicacionDetalle(viewModel: PostVM(), postId: 1) //SECAMBIO PARA STRAPI 
 }
