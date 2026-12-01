@@ -49,7 +49,7 @@ struct NavBar: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 12)
-        .background(.white, in: Capsule())
+        .background(AppTheme.surface, in: Capsule())
         .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
         .padding(.horizontal, 16)
     }

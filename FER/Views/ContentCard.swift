@@ -69,7 +69,7 @@ struct ContentCard: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(.white)
+        .background(AppTheme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 24))
         .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
     }
@@ -78,9 +78,9 @@ struct ContentCard: View {
         Button(action: onLike) {
             Image(systemName: content.hasLiked ? "heart.fill" : "heart")
                 .font(.title3)
-                .foregroundStyle(content.hasLiked ? .white : .black)
+                .foregroundStyle(content.hasLiked ? .white : AppTheme.textPrimary)
                 .frame(width: 48, height: 48)
-                .background(content.hasLiked ? AppTheme.accentBlue : .white, in: Circle())
+                .background(content.hasLiked ? AppTheme.accentBlue : AppTheme.surface, in: Circle())
                 .animation(.easeInOut(duration: 0.2), value: content.hasLiked)
         }
         .buttonStyle(.plain)
