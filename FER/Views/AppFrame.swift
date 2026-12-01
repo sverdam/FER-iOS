@@ -23,7 +23,7 @@ struct AppFrame: View {
 
                 content
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color(.systemGroupedBackground))
+                    .background(AppTheme.background)
                     .safeAreaInset(edge: .bottom) {
                         NavBar(selection: $selection)
                     }

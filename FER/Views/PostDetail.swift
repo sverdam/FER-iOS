@@ -31,7 +31,7 @@ struct PublicacionDetalle: View {
 
     private func content(for post: Post) -> some View {
         ZStack {
-            Color(.systemBackground)
+            AppTheme.background
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -78,8 +78,8 @@ struct PublicacionDetalle: View {
                     }
                     .padding(24)
                 }
-                .background(.white)
-                .foregroundStyle(.black)
+                .background(AppTheme.surface)
+                .foregroundStyle(AppTheme.textPrimary)
                 .clipShape(
                     UnevenRoundedRectangle(
                         topLeadingRadius: 40,
@@ -183,7 +183,7 @@ struct PublicacionDetalle: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 12))
+        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.gray.opacity(0.3)))
     }
 }

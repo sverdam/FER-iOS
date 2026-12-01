@@ -63,7 +63,7 @@ struct FaQ: View {
                     }
                 }
             }
-            .background(.white)
+            .background(AppTheme.surface)
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
             .frame(maxHeight: .infinity)
@@ -73,7 +73,7 @@ struct FaQ: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Color(.systemGroupedBackground))
+        .background(AppTheme.background)
     }
 }
 
@@ -90,7 +90,7 @@ private struct FAQSearchBar: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        .background(.white, in: Capsule())
+        .background(AppTheme.surface, in: Capsule())
         .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
     }
 }
@@ -107,7 +107,7 @@ private struct FAQFilterButton: View {
                 .fontWeight(.medium)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(isSelected ? FAQEstilo.marca : .white)
+                .background(isSelected ? FAQEstilo.marca : AppTheme.surface)
                 .foregroundStyle(isSelected ? .white : .primary)
                 .clipShape(Capsule())
                 .overlay(
