@@ -111,7 +111,7 @@ struct MainFeed: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        .background(.white, in: Capsule())
+        .background(AppTheme.surface, in: Capsule())
         .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
     }
 }

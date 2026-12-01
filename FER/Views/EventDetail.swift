@@ -38,7 +38,7 @@ struct CircleIconButton: View {
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(.gray)
                 .frame(width: 52, height: 52)
-                .background(.white, in: Circle())
+                .background(AppTheme.surface, in: Circle())
                 .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
         }
         .buttonStyle(.plain)
@@ -66,7 +66,7 @@ struct EventDetail: View {
     
     var body: some View {
         ZStack {
-            Color(.systemBackground)
+            AppTheme.background
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -206,8 +206,8 @@ struct EventDetail: View {
                     }
                     .padding(24)
                 }
-                .background(.white)
-                .foregroundStyle(.black)
+                .background(AppTheme.surface)
+                .foregroundStyle(AppTheme.textPrimary)
                 .clipShape(
                     UnevenRoundedRectangle(
                         topLeadingRadius: 40,
