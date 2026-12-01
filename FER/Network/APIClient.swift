@@ -21,24 +21,24 @@ struct APIClient {
     }()
 
     func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
-        // 1. Armar la URL
+        // Armar la URL
         guard var components = URLComponents(string: "\(APIConfig.host)/api/\(path)") else {
             throw URLError(.badURL)
         }
         components.queryItems = query
         guard let url = components.url else { throw URLError(.badURL) }
 
-        // 2. Hacer el request
+        // Hacer el request
         let (data, response) = try await session.data(from: url)
 
-        // 3. Revisar el statusCode
+        // Revisar el statusCode
         guard let http = response as? HTTPURLResponse,
               (200..<300).contains(http.statusCode) else {
             print("Error HTTP en \(url): \(response)")
             throw URLError(.badServerResponse)
         }
 
-        // 4. Decodificar
+        // Decodificar
         do {
             return try JSONDecoder().decode(T.self, from: data)
         } catch {
