@@ -12,11 +12,15 @@ struct ContentActionButtons: View {
         AppTheme.accentBlue
             .frame(height: 320)
             .overlay(alignment: .top) {
-                if let thumbnail {
-                    Image(thumbnail)
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.7)
+                if let thumbnail, !thumbnail.isEmpty {
+                    AsyncImage(url: URL(string: thumbnail)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .opacity(0.7)
+                    } placeholder: {
+                        Color.gray.opacity(0.2)
+                    }
                 } else {
                     Color.gray.opacity(0.2)
                 }
@@ -35,8 +39,8 @@ struct ContentActionButtons: View {
 
                     circleButton(
                         systemName: hasLiked ? "heart.fill" : "heart",
-                        tint: hasLiked ? .white : AppTheme.textPrimary,
-                        background: hasLiked ? AppTheme.accentBlue : AppTheme.surface,
+                        tint: hasLiked ? .white : .black,
+                        background: hasLiked ? AppTheme.accentBlue : .white,
                         action: onLike
                     )
                 }
@@ -46,8 +50,8 @@ struct ContentActionButtons: View {
     }
 
     private func circleButton(systemName: String,
-                              tint: Color = AppTheme.textPrimary,
-                              background: Color = AppTheme.surface,
+                              tint: Color = .black,
+                              background: Color = .white,
                               action: @escaping () -> Void) -> some View {
         Button(action: action) {
             circleIcon(systemName: systemName, tint: tint, background: background)
@@ -56,8 +60,8 @@ struct ContentActionButtons: View {
     }
 
     private func circleIcon(systemName: String,
-                            tint: Color = AppTheme.textPrimary,
-                            background: Color = AppTheme.surface) -> some View {
+                            tint: Color = .black,
+                            background: Color = .white) -> some View {
         Image(systemName: systemName)
             .font(.title3)
             .foregroundStyle(tint)

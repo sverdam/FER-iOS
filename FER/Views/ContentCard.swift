@@ -43,13 +43,17 @@ struct ContentCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
 
-            if let thumbnail = content.thumbnail {
+            if let thumbnail = content.thumbnail, !thumbnail.isEmpty {
                 Color.clear
                     .frame(height: imageHeight)
                     .overlay(alignment: imageAlignment) {
-                        Image(thumbnail)
-                            .resizable()
-                            .scaledToFill()
+                        AsyncImage(url: URL(string: thumbnail)) { image in
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        } placeholder: {
+                            Color.gray.opacity(0.15)
+                        }
                     }
                     .clipped()
                     .overlay(alignment: .bottomTrailing) {

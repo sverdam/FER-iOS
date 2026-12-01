@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct MainFeed: View {
-    let postVM: PostViewModel
-    @ObservedObject var eventVM: EventViewModel
+    @ObservedObject var postVM: PostVM
+    @ObservedObject var eventVM: EventVM
     let onlyFavorites: Bool
 
     @State private var searchText = ""
@@ -28,9 +28,7 @@ struct MainFeed: View {
 
     private var filteredFeed: [FeedItem] {
         let posts = onlyFavorites ? postVM.likedPosts : postVM.posts
-        let events = onlyFavorites
-            ? eventVM.events.filter { $0.hasLiked }
-            : eventVM.events
+        let events = onlyFavorites ? eventVM.likedEvents : eventVM.events
 
         let combined: [FeedItem] = posts.map { .post($0) }
             + events.map { .event($0) }
@@ -61,20 +59,43 @@ struct MainFeed: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 searchBar
-                if filteredFeed.isEmpty {
+
+                if postVM.isLoading || eventVM.isLoading {
+                    ProgressView("Cargando...")
+                        .padding(.top, 20)
+                } else if let message = postVM.error ?? eventVM.error {
+                    VStack(spacing: 12) {
+                        Text(message)
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                        Button("Reintentar") {
+                            Task { await reload() }
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                    .padding(.top, 20)
+                } else if filteredFeed.isEmpty {
                     Text(onlyFavorites && searchText.isEmpty
                          ? "Aún no tienes favoritos"
                          : "Sin resultados")
                         .foregroundStyle(.secondary)
                         .padding(.top, 40)
-                } else {
-                    ForEach(filteredFeed) { item in
-                        feedRow(for: item)
-                    }
+                }
+
+                ForEach(filteredFeed) { item in
+                    feedRow(for: item)
                 }
             }
             .padding(16)
         }
+        .refreshable {
+            await reload()
+        }
+    }
+
+    private func reload() async {
+        await postVM.refresh()
+        await eventVM.refresh()
     }
 
     @ViewBuilder
@@ -118,6 +139,6 @@ struct MainFeed: View {
 
 #Preview {
     NavigationStack {
-        MainFeed(postVM: PostViewModel(), eventVM: EventViewModel(), onlyFavorites: false)
+        MainFeed(postVM: PostVM(), eventVM: EventVM(), onlyFavorites: false)
     }
 }

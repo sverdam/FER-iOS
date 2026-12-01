@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PublicacionDetalle: View {
-    var viewModel: PostViewModel
+    @ObservedObject var viewModel: PostVM //SE CAMBIO PARA STRAPI
     let postId: Int
 
     @Environment(\.dismiss) private var dismiss
@@ -94,9 +94,6 @@ struct PublicacionDetalle: View {
         .toolbar(.hidden, for: .navigationBar)
     }
 
-
-    // MARK: - Fecha
-
     private func dateText(for post: Post) -> String {
         let formatted = post.createdAt.formatted(
             .dateTime
@@ -107,8 +104,6 @@ struct PublicacionDetalle: View {
         )
         return post.updatedAt != nil ? "\(formatted) (editado)" : formatted
     }
-
-    // MARK: - Adjuntos
 
     @ViewBuilder
     private func attachmentView(_ attachment: PostAttachment) -> some View {
@@ -194,5 +189,5 @@ struct PublicacionDetalle: View {
 }
 
 #Preview {
-    PublicacionDetalle(viewModel: PostViewModel(), postId: 1)
+    PublicacionDetalle(viewModel: PostVM(), postId: 1) //SECAMBIO PARA STRAPI 
 }

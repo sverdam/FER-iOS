@@ -1,16 +1,9 @@
-//
-//  AppFrame.swift
-//  FER
-//
-//  Created by MAC on 26/11/26.
-//
-
 import SwiftUI
 
 struct AppFrame: View {
     @State private var viewModel = AboutYouViewModel()
-    @State private var postVM = PostViewModel()
-    @StateObject private var eventVM = EventViewModel()
+    @StateObject private var postVM = PostVM()
+    @StateObject private var eventVM = EventVM()
     @State private var selection: NavTab = .feed
 
     var body: some View {
@@ -37,6 +30,8 @@ struct AppFrame: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .task { await postVM.refresh() }
+        .task { await eventVM.refresh() }
     }
 
     @ViewBuilder

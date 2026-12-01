@@ -47,23 +47,30 @@ struct CircleIconButton: View {
 
 
 struct EventDetail: View {
-    @ObservedObject var viewModel: EventViewModel
+    @ObservedObject var viewModel: EventVM
 
     let initialEvent: Event
 
     private var event: Event {
         viewModel.events.first(where: { $0.id == initialEvent.id }) ?? initialEvent
     }
-    
+
     private var shareText: String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "es_MX")
         formatter.dateFormat = "EEEE d 'de' MMMM 'a las' h:mm a"
         return "\(event.title)\n\(formatter.string(from: event.dateTime))\n\(event.location)"
     }
-    
+
+    private var scheduleText: String {
+        let start = event.dateTime.formatted(date: .omitted, time: .shortened)
+        guard let endDate = event.endDateTime else { return start }
+        let end = endDate.formatted(date: .omitted, time: .shortened)
+        return "\(start) - \(end)"
+    }
+
     @Environment(\.dismiss) private var dismiss
-    
+
     var body: some View {
         ZStack {
             AppTheme.background
@@ -77,7 +84,7 @@ struct EventDetail: View {
                 ) {
                     viewModel.toggleLike(eventId: event.id)
                 }
-                
+
                 // EVENT INFORMATION
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
@@ -167,7 +174,7 @@ struct EventDetail: View {
 
                                     DetailItem(
                                         detailLabel: "Horario",
-                                        detailDescription: "\(event.dateTime.formatted(date: .omitted, time: .shortened)) - \(event.endDateTime.formatted(date: .omitted, time: .shortened))",
+                                        detailDescription: scheduleText,
                                         detailIcon: Image(systemName: "clock")
                                     )
 
@@ -216,17 +223,27 @@ struct EventDetail: View {
                 )
                 .padding(.top, -40)
             }
-        }.navigationBarBackButtonHidden(true)
+        }
+        .navigationBarBackButtonHidden(true)
         .ignoresSafeArea(edges: .top)
     }
-
 }
 
 #Preview {
-    let viewModel = EventViewModel()
-
-    return EventDetail(
-        viewModel: viewModel,
-        initialEvent: viewModel.events[0]
+    EventDetail(
+        viewModel: EventVM(),
+        initialEvent: Event(
+            id: 1,
+            title: "Evento de prueba",
+            description: "Descripción",
+            location: "Hermosillo",
+            dateTime: Date(),
+            cost: "Gratis",
+            registerLink: "example.com",
+            photo: "",
+            createdAt: Date(),
+            audiences: [],
+            levels: []
+        )
     )
 }
