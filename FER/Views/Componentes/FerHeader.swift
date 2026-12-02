@@ -15,7 +15,7 @@ struct FerHeader: View {
             .frame(height: 60)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
-            .background(AppTheme.accentBlue.ignoresSafeArea(edges: .top))
+            .background(AppTheme.headerBlue.ignoresSafeArea(edges: .top))
     }
 }
 

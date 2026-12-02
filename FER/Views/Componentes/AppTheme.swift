@@ -3,6 +3,8 @@ import SwiftUI
 enum AppTheme {
     // Brand
     static let accentBlue = Color(red: 0.12, green: 0.25, blue: 0.58)
+    /// Azul medido del logo. El archivo ya no trae fondo, así que la barra y el logo coinciden.
+    static let headerBlue = Color(red: 26.0 / 255.0, green: 57.0 / 255.0, blue: 137.0 / 255.0)
     static let destructiveText = Color(red: 0.78, green: 0.16, blue: 0.16)
 
     // Backgrounds
