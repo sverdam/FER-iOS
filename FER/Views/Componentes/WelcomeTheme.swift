@@ -22,11 +22,29 @@ enum WelcomeColors {
 
 enum WelcomeFonts {
     static func poppins(_ size: CGFloat, medium: Bool = true) -> Font {
-        .custom(medium ? "Poppins-Medium" : "Poppins-Regular", size: size)
+        .custom(
+            medium ? "Poppins-Medium" : "Poppins-Regular",
+            size: size,
+            relativeTo: style(for: size)
+        )
     }
 
     static func cormorant(_ size: CGFloat) -> Font {
-        .custom("CormorantSC-Medium", size: size)
+        .custom("CormorantSC-Medium", size: size, relativeTo: style(for: size))
+    }
+
+    /// El tamaño que se pasa es el de accesibilidad normal. El estilo cercano
+    /// define cómo crece cuando el usuario elige Grande o Muy grande.
+    private static func style(for size: CGFloat) -> Font.TextStyle {
+        switch size {
+        case 34...: return .largeTitle
+        case 26..<34: return .title
+        case 22..<26: return .title2
+        case 20..<22: return .title3
+        case 17..<20: return .body
+        case 15..<17: return .callout
+        default: return .subheadline
+        }
     }
 }
 

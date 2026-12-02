@@ -5,7 +5,7 @@ import UIKit
 struct FERApp: App {
     var body: some Scene {
         WindowGroup {
-            AppFrame().modifier(AppearanceApplier())
+            TextSizeRoot()
         }
     }
 }
@@ -24,5 +24,16 @@ private struct AppearanceApplier: ViewModifier {
             .compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows)
             .forEach { $0.overrideUserInterfaceStyle = mode.userInterfaceStyle }
+    }
+}
+
+private struct TextSizeRoot: View {
+    @AppStorage("textSize") private var textSize: TextSizeOption = .normal
+    @Environment(\.dynamicTypeSize) private var systemTextSize
+
+    var body: some View {
+        AppFrame()
+            .modifier(AppearanceApplier())
+            .dynamicTypeSize(textSize.applied(to: systemTextSize))
     }
 }

@@ -55,6 +55,7 @@ struct OptionPill: View {
                 Text(text)
                     .font(WelcomeFonts.poppins(17))
                     .tracking(0.4)
+                    .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                 if selected {
                     Image(systemName: "checkmark")
@@ -63,7 +64,8 @@ struct OptionPill: View {
             }
             .foregroundStyle(selected ? WelcomeColors.navyText : Color.white)
             .padding(.horizontal, 20)
-            .frame(height: 52)
+            .padding(.vertical, 12)
+            .frame(minHeight: 52)
             .background(Color.white.opacity(selected ? 1 : 0.12), in: Capsule())
             .overlay(Capsule().strokeBorder(Color.white.opacity(selected ? 1 : 0.35), lineWidth: 1))
             .contentShape(Capsule())
@@ -89,7 +91,7 @@ struct ContinueButton: View {
             }
             .foregroundStyle(WelcomeColors.buttonText)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(minHeight: 50)
             .background(Color.white, in: Capsule())
         }
         .buttonStyle(.plain)

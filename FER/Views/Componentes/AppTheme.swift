@@ -25,6 +25,11 @@ enum AppTheme {
         dark:  Color.white.opacity(0.7)
     )
 
+    static let choiceOff = Color.dynamic(
+        light: Color(white: 0.74),
+        dark: Color(white: 0.42)
+    )
+
     // Lines and separators
     static let border = Color.dynamic(
         light: Color.black.opacity(0.1),

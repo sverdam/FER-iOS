@@ -1,11 +1,14 @@
 import SwiftUI
 
 struct SettingsView: View {
+    var viewModel: AboutYouViewModel
+    var onDeletePhoneData: () -> Void = {}
+
     @AppStorage("appearance") private var appearance: AppearanceMode = .system
     @AppStorage("textSize") private var textSize: TextSizeOption = .normal
-    @Environment(\.dynamicTypeSize) private var systemTextSize
     @Environment(\.scenePhase) private var scenePhase
     @State private var notificationsOn = false
+    @State private var confirmDelete = false
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -13,14 +16,19 @@ struct SettingsView: View {
                     .font(.title2)
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Card {
-                    HStack {
-                        Text("Sobre ti")
-                            .font(.body)
-                        Spacer()
-                        Chevron()
+                NavigationLink {
+                    AboutYouView(viewModel: viewModel)
+                } label: {
+                    Card {
+                        HStack {
+                            Text("Sobre ti")
+                                .font(.body)
+                            Spacer()
+                            Chevron()
+                        }
                     }
                 }
+                .buttonStyle(.plain)
 
                 Button {
                     Task {
@@ -72,11 +80,16 @@ struct SettingsView: View {
                     }
                 }
 
-                Card {
-                    Text("Borrar datos de este telefono")
-                        .font(.body)
-                        .foregroundStyle(AppTheme.destructiveText)
+                Button {
+                    confirmDelete = true
+                } label: {
+                    Card {
+                        Text("Borrar datos de este telefono")
+                            .font(.body)
+                            .foregroundStyle(AppTheme.destructiveText)
+                    }
                 }
+                .buttonStyle(.plain)
 
                 Card {
                     Text("Acerca de")
@@ -96,7 +109,12 @@ struct SettingsView: View {
             .padding(16)
         }
         .background(AppTheme.background.ignoresSafeArea())
-        .dynamicTypeSize(textSize.applied(to: systemTextSize))
+        .alert("Borrar datos de este telefono", isPresented: $confirmDelete) {
+            Button("Borrar", role: .destructive, action: onDeletePhoneData)
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Se borra tu perfil, tu nivel, tus avisos y tus likes. El tamaño de letra y la apariencia se quedan.")
+        }
         .task { await refreshNotifications() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
@@ -111,5 +129,7 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView()
+    NavigationStack {
+        SettingsView(viewModel: AboutYouViewModel())
+    }
 }
