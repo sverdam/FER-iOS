@@ -105,6 +105,24 @@ struct PublicacionDetalle: View {
         return post.updatedAt != nil ? "\(formatted) (editado)" : formatted
     }
 
+    private func youTubeThumbnail(from link: String) -> String? {
+        guard let url = URLComponents(string: link.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+            return nil
+        }
+
+        let id: String?
+        if url.host == "youtu.be" {
+            id = String(url.path.dropFirst())
+        } else if url.host?.hasSuffix("youtube.com") == true {
+            id = url.queryItems?.first { $0.name == "v" }?.value
+        } else {
+            id = nil
+        }
+
+        guard let id, !id.isEmpty else { return nil }
+        return "https://img.youtube.com/vi/\(id)/hqdefault.jpg"
+    }
+    
     @ViewBuilder
     private func attachmentView(_ attachment: PostAttachment) -> some View {
         switch attachment {
@@ -129,9 +147,9 @@ struct PublicacionDetalle: View {
                 Link(destination: url) {
                     Color(white: 0.1)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 360)
+                        .frame(height: 260)
                         .overlay {
-                            if let thumb = video.thumbnailUrl {
+                            if let thumb = video.thumbnailUrl ?? youTubeThumbnail(from: video.url) {
                                 AsyncImage(url: URL(string: thumb)) { result in
                                     result
                                         .resizable()
