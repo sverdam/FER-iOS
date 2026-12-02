@@ -33,7 +33,7 @@ private struct TextSizeApplier: ViewModifier {
     @AppStorage("textSize") private var textSize: TextSizeOption = .normal
     @Environment(\.dynamicTypeSize) private var systemTextSize
 
-    func body(content: Content) -> some View {
+    func body(content: Self.Content) -> some View {
         content.dynamicTypeSize(textSize.applied(to: systemTextSize))
     }
 }
