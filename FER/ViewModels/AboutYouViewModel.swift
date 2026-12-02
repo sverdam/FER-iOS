@@ -12,10 +12,13 @@ import Observation
 class AboutYouViewModel {
     private static let profileKey = "perfil"
     private static let levelKey = "nivel"
+    private static let noticesKey = "avisos"
+    private static let defaultNotices: Set<NoticeTopic> = [.renovacion, .eventosSociales, .anuncios]
 
     private(set) var welcomeCompleted: Bool
     private(set) var profile: ScholarshipProfile
     private(set) var level: EducationLevel
+    private(set) var notices: Set<NoticeTopic>
 
     init() {
         let storedProfile = UserDefaults.standard.string(forKey: Self.profileKey)
@@ -24,6 +27,7 @@ class AboutYouViewModel {
         welcomeCompleted = storedProfile != nil
         profile = ScholarshipProfile.allCases.first { $0.slug == storedProfile } ?? .becado
         level = EducationLevel.allCases.first { $0.slug == storedLevel } ?? .universidad
+        notices = Self.storedNotices()
     }
 
     func saveWelcome(profile: ScholarshipProfile, level: EducationLevel) {
@@ -48,11 +52,35 @@ class AboutYouViewModel {
         }
     }
 
+    func isNoticeOn(_ topic: NoticeTopic) -> Bool {
+        notices.contains(topic)
+    }
+
+    func toggleNotice(_ topic: NoticeTopic) {
+        var updated = notices
+        if updated.contains(topic) {
+            updated.remove(topic)
+        } else {
+            updated.insert(topic)
+        }
+        notices = updated
+        UserDefaults.standard.set(updated.map(\.slug), forKey: Self.noticesKey)
+    }
+
     func reset() {
         profile = .aspirante
         level = .universidad
+        notices = Self.defaultNotices
         welcomeCompleted = false
         UserDefaults.standard.removeObject(forKey: Self.profileKey)
         UserDefaults.standard.removeObject(forKey: Self.levelKey)
+        UserDefaults.standard.removeObject(forKey: Self.noticesKey)
+    }
+
+    private static func storedNotices() -> Set<NoticeTopic> {
+        guard let stored = UserDefaults.standard.array(forKey: noticesKey) as? [String] else {
+            return defaultNotices
+        }
+        return Set(NoticeTopic.allCases.filter { stored.contains($0.slug) })
     }
 }

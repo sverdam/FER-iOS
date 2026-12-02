@@ -44,7 +44,7 @@ struct AppFrame: View {
         case .info:
             FaQ()
         case .settings:
-            SettingsView(onDeletePhoneData: deletePhoneData)
+            SettingsView(viewModel: viewModel, onDeletePhoneData: deletePhoneData)
         }
     }
 

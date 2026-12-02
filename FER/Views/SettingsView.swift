@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    var viewModel: AboutYouViewModel
     var onDeletePhoneData: () -> Void = {}
 
     @AppStorage("appearance") private var appearance: AppearanceMode = .system
@@ -15,14 +16,19 @@ struct SettingsView: View {
                     .font(.title2)
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Card {
-                    HStack {
-                        Text("Sobre ti")
-                            .font(.body)
-                        Spacer()
-                        Chevron()
+                NavigationLink {
+                    AboutYouView(viewModel: viewModel)
+                } label: {
+                    Card {
+                        HStack {
+                            Text("Sobre ti")
+                                .font(.body)
+                            Spacer()
+                            Chevron()
+                        }
                     }
                 }
+                .buttonStyle(.plain)
 
                 Button {
                     Task {
@@ -107,7 +113,7 @@ struct SettingsView: View {
             Button("Borrar", role: .destructive, action: onDeletePhoneData)
             Button("Cancelar", role: .cancel) {}
         } message: {
-            Text("Se borra tu perfil, tu nivel y tus likes. El tamaño de letra y la apariencia se quedan.")
+            Text("Se borra tu perfil, tu nivel, tus avisos y tus likes. El tamaño de letra y la apariencia se quedan.")
         }
         .task { await refreshNotifications() }
         .onChange(of: scenePhase) { _, phase in
@@ -123,5 +129,7 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView()
+    NavigationStack {
+        SettingsView(viewModel: AboutYouViewModel())
+    }
 }
