@@ -44,8 +44,15 @@ struct AppFrame: View {
         case .info:
             FaQ()
         case .settings:
-            SettingsView()
+            SettingsView(onDeletePhoneData: deletePhoneData)
         }
+    }
+
+    private func deletePhoneData() {
+        postVM.clearLocalState()
+        eventVM.clearLocalState()
+        selection = .feed
+        viewModel.reset()
     }
 }
 

@@ -1,10 +1,13 @@
 import SwiftUI
 
 struct SettingsView: View {
+    var onDeletePhoneData: () -> Void = {}
+
     @AppStorage("appearance") private var appearance: AppearanceMode = .system
     @AppStorage("textSize") private var textSize: TextSizeOption = .normal
     @Environment(\.scenePhase) private var scenePhase
     @State private var notificationsOn = false
+    @State private var confirmDelete = false
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -71,11 +74,16 @@ struct SettingsView: View {
                     }
                 }
 
-                Card {
-                    Text("Borrar datos de este telefono")
-                        .font(.body)
-                        .foregroundStyle(AppTheme.destructiveText)
+                Button {
+                    confirmDelete = true
+                } label: {
+                    Card {
+                        Text("Borrar datos de este telefono")
+                            .font(.body)
+                            .foregroundStyle(AppTheme.destructiveText)
+                    }
                 }
+                .buttonStyle(.plain)
 
                 Card {
                     Text("Acerca de")
@@ -95,6 +103,12 @@ struct SettingsView: View {
             .padding(16)
         }
         .background(AppTheme.background.ignoresSafeArea())
+        .alert("Borrar datos de este telefono", isPresented: $confirmDelete) {
+            Button("Borrar", role: .destructive, action: onDeletePhoneData)
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Se borra tu perfil, tu nivel y tus likes. El tamaño de letra y la apariencia se quedan.")
+        }
         .task { await refreshNotifications() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
