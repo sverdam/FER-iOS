@@ -5,9 +5,7 @@ import UIKit
 struct FERApp: App {
     var body: some Scene {
         WindowGroup {
-            AppFrame()
-                .modifier(AppearanceApplier())
-                .modifier(TextSizeApplier())
+            TextSizeRoot()
         }
     }
 }
@@ -29,11 +27,13 @@ private struct AppearanceApplier: ViewModifier {
     }
 }
 
-private struct TextSizeApplier: ViewModifier {
+private struct TextSizeRoot: View {
     @AppStorage("textSize") private var textSize: TextSizeOption = .normal
     @Environment(\.dynamicTypeSize) private var systemTextSize
 
-    func body(content: Self.Content) -> some View {
-        content.dynamicTypeSize(textSize.applied(to: systemTextSize))
+    var body: some View {
+        AppFrame()
+            .modifier(AppearanceApplier())
+            .dynamicTypeSize(textSize.applied(to: systemTextSize))
     }
 }
