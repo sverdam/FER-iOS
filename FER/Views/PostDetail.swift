@@ -109,36 +109,46 @@ struct PublicacionDetalle: View {
     private func attachmentView(_ attachment: PostAttachment) -> some View {
         switch attachment {
         case .image(let image):
-            AsyncImage(url: URL(string: image.url)) { result in
-                result.resizable().scaledToFill()
-            } placeholder: {
-                Color.gray.opacity(0.15)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 240)
-            .clipShape(RoundedRectangle(cornerRadius: 24))
-
+            Color.gray.opacity(0.15)
+                .frame(maxWidth: .infinity)
+                .frame(height: 240)
+                .overlay {
+                    AsyncImage(url: URL(string: image.url)) { result in
+                        result
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        ProgressView()
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 24))
+            
+            
         case .video(let video):
             if let url = URL(string: video.url) {
                 Link(destination: url) {
-                    ZStack(alignment: .bottomLeading) {
-                        Color(white: 0.1)
-                        if let thumb = video.thumbnailUrl {
-                            AsyncImage(url: URL(string: thumb)) { result in
-                                result.resizable().scaledToFill()
-                            } placeholder: {
-                                Color.clear
+                    Color(white: 0.1)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 360)
+                        .overlay {
+                            if let thumb = video.thumbnailUrl {
+                                AsyncImage(url: URL(string: thumb)) { result in
+                                    result
+                                        .resizable()
+                                        .scaledToFill()
+                                } placeholder: {
+                                    Color.clear
+                                }
                             }
                         }
-                        Image(systemName: "play.fill")
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(AppTheme.accentBlue, in: Circle())
-                            .padding(16)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 360)
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
+                        .overlay(alignment: .bottomLeading) {
+                            Image(systemName: "play.fill")
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(AppTheme.accentBlue, in: Circle())
+                                .padding(16)
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 24))
                 }
             }
 
