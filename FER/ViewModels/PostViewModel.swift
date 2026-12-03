@@ -14,7 +14,13 @@ final class PostVM: ObservableObject {
     var likedPosts: [Post] { posts.filter { $0.hasLiked } }
 
     func refresh() async {
-        guard !isLoading else { return }
+        let task = Task { @MainActor in
+            await self.loadPosts()
+        }
+        await task.value
+    }
+
+    private func loadPosts() async {
         isLoading = true
         error = nil
         defer { isLoading = false }

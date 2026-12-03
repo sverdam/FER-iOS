@@ -16,7 +16,9 @@ struct APIClient {
 
     private let session: URLSession = {
         let config = URLSessionConfiguration.default
-        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForRequest = 30
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.urlCache = nil
         return URLSession(configuration: config)
     }()
 
@@ -28,8 +30,11 @@ struct APIClient {
         components.queryItems = query
         guard let url = components.url else { throw URLError(.badURL) }
 
-        // Hacer el request
-        let (data, response) = try await session.data(from: url)
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+
+        let (data, response) = try await session.data(for: request)
 
         // Revisar el statusCode
         guard let http = response as? HTTPURLResponse,

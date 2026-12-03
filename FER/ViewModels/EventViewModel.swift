@@ -15,7 +15,13 @@ final class EventVM: ObservableObject {
     var likedEvents: [Event] { events.filter { $0.hasLiked } }
 
     func refresh() async {
-        guard !isLoading else { return }
+        let task = Task { @MainActor in
+            await self.loadEvents()
+        }
+        await task.value
+    }
+
+    private func loadEvents() async {
         isLoading = true
         error = nil
         defer { isLoading = false }

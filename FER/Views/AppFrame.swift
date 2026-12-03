@@ -5,6 +5,7 @@ struct AppFrame: View {
     @StateObject private var postVM = PostVM()
     @StateObject private var eventVM = EventVM()
     @State private var selection: NavTab = .feed
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         if viewModel.welcomeCompleted {
@@ -32,6 +33,13 @@ struct AppFrame: View {
         }
         .task { await postVM.refresh() }
         .task { await eventVM.refresh() }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, viewModel.welcomeCompleted else { return }
+            Task {
+                await postVM.refresh()
+                await eventVM.refresh()
+            }
+        }
     }
 
     @ViewBuilder
