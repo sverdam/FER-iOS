@@ -8,7 +8,7 @@
 import Foundation
 
 enum APIConfig {
-    static let host = "http://localhost:1337"
+    static let host = "https://fer-api-l2en.onrender.com"
 }
 
 struct APIClient {
