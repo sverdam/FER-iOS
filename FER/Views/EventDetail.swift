@@ -51,6 +51,9 @@ struct EventDetail: View {
 
     let initialEvent: Event
 
+    private let headerHeight: CGFloat = 320
+    private let cardOverlap: CGFloat = 40
+
     private var event: Event {
         viewModel.events.first(where: { $0.id == initialEvent.id }) ?? initialEvent
     }
@@ -76,153 +79,161 @@ struct EventDetail: View {
             AppTheme.background
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                ContentActionButtons(
-                    thumbnail: event.photo,
-                    shareText: shareText,
-                    hasLiked: event.hasLiked
-                ) {
-                    viewModel.toggleLike(eventId: event.id)
-                }
-
-                // EVENT INFORMATION
+            GeometryReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(spacing: 0) {
+                        ContentActionButtons(
+                            thumbnail: event.photo,
+                            shareText: shareText,
+                            hasLiked: event.hasLiked
+                        ) {
+                            viewModel.toggleLike(eventId: event.id)
+                        }
 
-                        // EVENT MAIN INFO
-                        HStack(alignment: .top, spacing: 0) {
+                        // CARD
+                        VStack(alignment: .leading, spacing: 12) {
+
+                            // EVENT MAIN INFO
+                            HStack(alignment: .top, spacing: 0) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(event.title)
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        .foregroundStyle(.primary)
+
+                                    HStack(alignment: .top, spacing: 8) {
+                                        Image(systemName: "mappin.and.ellipse")
+                                            .foregroundStyle(.gray)
+
+                                        Text(event.location)
+                                            .foregroundStyle(.secondary)
+                                            .font(.body)
+                                    }
+                                }
+
+                                Spacer(minLength: 8)
+
+                                // DATE BADGE
+                                VStack(spacing: 4) {
+                                    Text(event.dateTime.formatted(
+                                        .dateTime.day()
+                                    ))
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .frame(width: 40, height: 40)
+                                    .background(
+                                        AppTheme.accentBlue,
+                                        in: RoundedRectangle(cornerRadius: 16)
+                                    )
+
+                                    Text(event.dateTime.formatted(
+                                        .dateTime.month(.abbreviated)
+                                    ))
+                                    .foregroundStyle(.secondary).font(.caption)
+                                }
+                            }
+
+                            Divider().padding(.vertical, -8)
+
+                            // EVENT DESCRIPTION
                             VStack(alignment: .leading, spacing: 8) {
-                                Text(event.title)
-                                    .font(.title3)
-                                    .fontWeight(.bold)
+                                Text("Descripción")
+                                    .font(.headline)
                                     .foregroundStyle(.primary)
 
-                                HStack(alignment: .top, spacing: 8) {
-                                    Image(systemName: "mappin.and.ellipse")
-                                        .foregroundStyle(.gray)
-
-                                    Text(event.location)
-                                        .foregroundStyle(.secondary)
-                                        .font(.body)
-                                }
+                                Text(event.description)
+                                    .font(.body)
+                                    .foregroundStyle(.secondary)
+                                    .lineSpacing(4)
                             }
 
-                            Spacer(minLength: 8)
+                            // EVENT DETAILS
+                            VStack(alignment: .leading, spacing: 16) {
+                                Text("Detalles")
+                                    .font(.headline)
 
-                            // DATE BADGE
-                            VStack(spacing: 4) {
-                                Text(event.dateTime.formatted(
-                                    .dateTime.day()
-                                ))
-                                .font(.headline)
-                                .foregroundStyle(.white)
-                                .frame(width: 40, height: 40)
-                                .background(
-                                    AppTheme.accentBlue,
-                                    in: RoundedRectangle(cornerRadius: 16)
+                                HStack(alignment: .top, spacing: 16) {
+                                    VStack(alignment: .leading, spacing: 16) {
+
+                                        DetailItem(
+                                            detailLabel: "Fecha",
+                                            detailDescription: event.dateTime.formatted(
+                                                Date.FormatStyle(
+                                                    date: .abbreviated,
+                                                    time: .omitted,
+                                                    locale: Locale(identifier: "es")
+                                                )
+                                            ),
+                                            detailIcon: Image(systemName: "calendar")
+                                        )
+
+                                        DetailItem(
+                                            detailLabel: "Lugar",
+                                            detailDescription: event.location,
+                                            detailIcon: Image(systemName: "mappin")
+                                        )
+                                    }
+
+                                    VStack(alignment: .leading, spacing: 16) {
+
+                                        DetailItem(
+                                            detailLabel: "Horario",
+                                            detailDescription: scheduleText,
+                                            detailIcon: Image(systemName: "clock")
+                                        )
+
+                                        DetailItem(
+                                            detailLabel: "Costo",
+                                            detailDescription: event.cost,
+                                            detailIcon: Image(systemName: "dollarsign")
+                                        )
+                                    }
+                                }
+
+                                // REGISTRATION
+                                DetailItem(
+                                    detailLabel: "Registro",
+                                    detailDescription: event.registerLink,
+                                    detailIcon: Image(systemName: "link")
                                 )
-
-                                Text(event.dateTime.formatted(
-                                    .dateTime.month(.abbreviated)
-                                ))
-                                .foregroundStyle(.secondary).font(.caption)
-                            }
-                        }
-
-                        Divider().padding(.vertical, -8)
-
-                        // EVENT DESCRIPTION
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Descripción")
-                                .font(.headline)
-                                .foregroundStyle(.primary)
-
-                            Text(event.description)
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                                .lineSpacing(4)
-                        }
-
-                        // EVENT DETAILS
-                        VStack(alignment: .leading, spacing: 16) {
-                            Text("Detalles")
-                                .font(.headline)
-
-                            HStack(alignment: .top, spacing: 16) {
-                                VStack(alignment: .leading, spacing: 16) {
-
-                                    DetailItem(
-                                        detailLabel: "Fecha",
-                                        detailDescription: event.dateTime.formatted(
-                                            Date.FormatStyle(
-                                                date: .abbreviated,
-                                                time: .omitted,
-                                                locale: Locale(identifier: "es")
-                                            )
-                                        ),
-                                        detailIcon: Image(systemName: "calendar")
-                                    )
-
-                                    DetailItem(
-                                        detailLabel: "Lugar",
-                                        detailDescription: event.location,
-                                        detailIcon: Image(systemName: "mappin")
-                                    )
-                                }
-
-                                VStack(alignment: .leading, spacing: 16) {
-
-                                    DetailItem(
-                                        detailLabel: "Horario",
-                                        detailDescription: scheduleText,
-                                        detailIcon: Image(systemName: "clock")
-                                    )
-
-                                    DetailItem(
-                                        detailLabel: "Costo",
-                                        detailDescription: event.cost,
-                                        detailIcon: Image(systemName: "dollarsign")
-                                    )
-                                }
                             }
 
-                            // REGISTRATION
-                            DetailItem(
-                                detailLabel: "Registro",
-                                detailDescription: event.registerLink,
-                                detailIcon: Image(systemName: "link")
+                            // BOTTOM ACTIONS
+                            Button(action: {}) {
+                                HStack {
+                                    Text("Agregar al calendario")
+
+                                    Spacer()
+
+                                    Image(systemName: "calendar")
+                                }
+                                .foregroundStyle(.white)
+                                .padding()
+                                .frame(maxWidth: .infinity)
+                                .background(AppTheme.accentBlue)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(24)
+                        .frame(
+                            maxWidth: .infinity,
+                            minHeight: proxy.size.height - headerHeight + cardOverlap,
+                            alignment: .topLeading
+                        )
+                        .background(
+                            AppTheme.surface,
+                            in: UnevenRoundedRectangle(
+                                topLeadingRadius: 40,
+                                topTrailingRadius: 40
                             )
-                        }
-
-                        // BOTTOM ACTIONS
-                        Button(action: {}) {
-                            HStack {
-                                Text("Agregar al calendario")
-
-                                Spacer()
-
-                                Image(systemName: "calendar")
-                            }
-                            .foregroundStyle(.white)
-                            .padding()
-                            .frame(maxWidth: .infinity)
-                            .background(AppTheme.accentBlue)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                        }
-                        .buttonStyle(.plain)
+                        )
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .padding(.top, -cardOverlap)
                     }
-                    .padding(24)
                 }
-                .background(AppTheme.surface)
-                .foregroundStyle(AppTheme.textPrimary)
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: 40,
-                        topTrailingRadius: 40
-                    )
-                )
-                .padding(.top, -40)
             }
+            .ignoresSafeArea(edges: .top)
         }
         .navigationBarBackButtonHidden(true)
         .ignoresSafeArea(edges: .top)
