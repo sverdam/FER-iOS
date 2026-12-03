@@ -39,8 +39,8 @@ struct ContentActionButtons: View {
 
                     circleButton(
                         systemName: hasLiked ? "heart.fill" : "heart",
-                        tint: hasLiked ? .white : .black,
-                        background: hasLiked ? AppTheme.accentBlue : .white,
+                        tint: hasLiked ? .white : AppTheme.textPrimary,
+                        background: hasLiked ? AppTheme.accentBlue : AppTheme.surface,
                         action: onLike
                     )
                 }
@@ -50,8 +50,8 @@ struct ContentActionButtons: View {
     }
 
     private func circleButton(systemName: String,
-                              tint: Color = .black,
-                              background: Color = .white,
+                              tint: Color = AppTheme.textPrimary,
+                              background: Color = AppTheme.surface,
                               action: @escaping () -> Void) -> some View {
         Button(action: action) {
             circleIcon(systemName: systemName, tint: tint, background: background)
@@ -60,8 +60,8 @@ struct ContentActionButtons: View {
     }
 
     private func circleIcon(systemName: String,
-                            tint: Color = .black,
-                            background: Color = .white) -> some View {
+                            tint: Color = AppTheme.textPrimary,
+                            background: Color = AppTheme.surface) -> some View {
         Image(systemName: systemName)
             .font(.title3)
             .foregroundStyle(tint)
