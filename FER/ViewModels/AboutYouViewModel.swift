@@ -13,7 +13,7 @@ class AboutYouViewModel {
     private static let profileKey = "perfil"
     private static let levelKey = "nivel"
     private static let noticesKey = "avisos"
-    private static let defaultNotices: Set<NoticeTopic> = [.renovacion, .eventosSociales, .anuncios]
+    private static let defaultNotices: Set<NoticeTopic> = [.convocatorias, .renovacion, .eventosSociales, .anuncios]
 
     private(set) var welcomeCompleted: Bool
     private(set) var profile: ScholarshipProfile
