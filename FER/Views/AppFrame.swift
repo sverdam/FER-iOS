@@ -38,14 +38,18 @@ struct AppFrame: View {
     private var content: some View {
         switch selection {
         case .feed:
-            MainFeed(postVM: postVM, eventVM: eventVM, onlyFavorites: false)
+            MainFeed(postVM: postVM, eventVM: eventVM, onlyFavorites: false, profile: userProfile)
         case .favorites:
-            MainFeed(postVM: postVM, eventVM: eventVM, onlyFavorites: true)
+            MainFeed(postVM: postVM, eventVM: eventVM, onlyFavorites: true, profile: userProfile)
         case .info:
             FaQ()
         case .settings:
             SettingsView(viewModel: viewModel, onDeletePhoneData: deletePhoneData)
         }
+    }
+
+    private var userProfile: UserProfile {
+        UserProfile(audience: viewModel.profile.slug, level: viewModel.level.slug)
     }
 
     private func deletePhoneData() {

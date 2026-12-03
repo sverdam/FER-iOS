@@ -4,6 +4,7 @@ struct MainFeed: View {
     @ObservedObject var postVM: PostVM
     @ObservedObject var eventVM: EventVM
     let onlyFavorites: Bool
+    var profile: UserProfile = UserProfile()
 
     @State private var searchText = ""
 
@@ -33,9 +34,18 @@ struct MainFeed: View {
         let combined: [FeedItem] = posts.map { .post($0) }
             + events.map { .event($0) }
 
+        let forProfile = combined.filter { item in
+            switch item {
+            case .post(let post):
+                return matchesProfile(audiences: post.audiences, levels: post.levels, profile: profile)
+            case .event(let event):
+                return matchesProfile(audiences: event.audiences, levels: event.levels, profile: profile)
+            }
+        }
+
         let filtered = searchText.isEmpty
-            ? combined
-            : combined.filter { item in
+            ? forProfile
+            : forProfile.filter { item in
                 switch item {
                 case .post(let post):
                     return (post.title ?? "").localizedCaseInsensitiveContains(searchText) ||
