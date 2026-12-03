@@ -144,6 +144,7 @@ extension EventDto {
 
         return Event(
             id: id,
+            documentId: documentId,
             title: title,
             description: description ?? "",
             location: location ?? "",

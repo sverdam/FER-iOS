@@ -2,6 +2,7 @@ import Foundation
 
 struct Event: Identifiable {
     let id: Int
+    var documentId: String? = nil
     let title: String
     let description: String
     let location: String

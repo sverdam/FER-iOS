@@ -6,7 +6,22 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0A1F00000000000000000003 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 0A1F00000000000000000002 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0A1F00000000000000000019 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE72346930B636D4004C21FD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FE72347030B636D4004C21FD;
+			remoteInfo = FER;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0A1F00000000000000000011 /* FERTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FERTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FE72347130B636D4004C21FD /* FER.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FER.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -21,6 +36,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		0A1F00000000000000000012 /* FERTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FERTests;
+			sourceTree = "<group>";
+		};
 		FE72347330B636D4004C21FD /* FER */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -32,10 +52,18 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0A1F00000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE72346E30B636D4004C21FD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0A1F00000000000000000003 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				FE72347330B636D4004C21FD /* FER */,
+				0A1F00000000000000000012 /* FERTests */,
 				FE72347230B636D4004C21FD /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				FE72347130B636D4004C21FD /* FER.app */,
+				0A1F00000000000000000011 /* FERTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,6 +91,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0A1F00000000000000000010 /* FERTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A1F00000000000000000016 /* Build configuration list for PBXNativeTarget "FERTests" */;
+			buildPhases = (
+				0A1F00000000000000000013 /* Sources */,
+				0A1F00000000000000000014 /* Frameworks */,
+				0A1F00000000000000000015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0A1F0000000000000000001A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0A1F00000000000000000012 /* FERTests */,
+			);
+			name = FERTests;
+			productName = FERTests;
+			productReference = 0A1F00000000000000000011 /* FERTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		FE72347030B636D4004C21FD /* FER */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FE72347F30B636D7004C21FD /* Build configuration list for PBXNativeTarget "FER" */;
@@ -78,6 +129,7 @@
 			);
 			name = FER;
 			packageProductDependencies = (
+				0A1F00000000000000000002 /* FirebaseMessaging */,
 			);
 			productName = FER;
 			productReference = FE72347130B636D4004C21FD /* FER.app */;
@@ -93,6 +145,10 @@
 				LastSwiftUpdateCheck = 1610;
 				LastUpgradeCheck = 1610;
 				TargetAttributes = {
+					0A1F00000000000000000010 = {
+						CreatedOnToolsVersion = 16.1;
+						TestTargetID = FE72347030B636D4004C21FD;
+					};
 					FE72347030B636D4004C21FD = {
 						CreatedOnToolsVersion = 16.1;
 					};
@@ -107,17 +163,28 @@
 			);
 			mainGroup = FE72346830B636D4004C21FD;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0A1F00000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FE72347230B636D4004C21FD /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				FE72347030B636D4004C21FD /* FER */,
+				0A1F00000000000000000010 /* FERTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0A1F00000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE72346F30B636D4004C21FD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -128,6 +195,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0A1F00000000000000000013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FE72346D30B636D4004C21FD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,7 +211,51 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		0A1F0000000000000000001A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FE72347030B636D4004C21FD /* FER */;
+			targetProxy = 0A1F00000000000000000019 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0A1F00000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Verdugo.Sofia.FERTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FER.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FER";
+			};
+			name = Debug;
+		};
+		0A1F00000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Verdugo.Sofia.FERTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FER.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FER";
+			};
+			name = Release;
+		};
 		FE72347D30B636D7004C21FD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -318,6 +436,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0A1F00000000000000000016 /* Build configuration list for PBXNativeTarget "FERTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A1F00000000000000000017 /* Debug */,
+				0A1F00000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		FE72346C30B636D4004C21FD /* Build configuration list for PBXProject "FER" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -337,6 +464,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0A1F00000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0A1F00000000000000000002 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A1F00000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FE72346930B636D4004C21FD /* Project object */;
 }

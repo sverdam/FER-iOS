@@ -11,3 +11,6 @@ build/
 
 # Notas locales. No publicar.
 docs/
+
+# Configuración de Firebase. Se comparte aparte, no publicar.
+GoogleService-Info.plist

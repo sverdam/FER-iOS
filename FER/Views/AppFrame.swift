@@ -5,20 +5,37 @@ struct AppFrame: View {
     @StateObject private var postVM = PostVM()
     @StateObject private var eventVM = EventVM()
     @State private var selection: NavTab = .feed
+    @State private var path: [PushTarget] = []
+    @State private var pushRouter = PushRouter.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        if viewModel.welcomeCompleted {
-            mainApp
-        } else {
-            WelcomeView { profile, level in
-                viewModel.saveWelcome(profile: profile, level: level)
+        Group {
+            if viewModel.welcomeCompleted {
+                mainApp
+            } else {
+                WelcomeView { profile, level in
+                    viewModel.saveWelcome(profile: profile, level: level)
+                    Task { await NotificationPermission.requestIfNotDetermined() }
+                }
             }
+        }
+        .task(id: wantedTopics) {
+            await TopicSubscriber.shared.sync(wantedTopics)
         }
     }
 
+    private var wantedTopics: Set<String> {
+        guard viewModel.welcomeCompleted else { return [] }
+        return NotificationTopics.topics(
+            notices: viewModel.notices,
+            audience: viewModel.profile.slug,
+            level: viewModel.level.slug
+        )
+    }
+
     private var mainApp: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 FerHeader()
 
@@ -44,6 +61,15 @@ struct AppFrame: View {
                     }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: PushTarget.self) { target in
+                PushDestination(target: target, postVM: postVM, eventVM: eventVM)
+            }
+        }
+        .onChange(of: pushRouter.pending, initial: true) { _, target in
+            guard let target else { return }
+            selection = .feed
+            path = [target]
+            pushRouter.pending = nil
         }
         .task { await postVM.refresh() }
         .task { await eventVM.refresh() }
@@ -77,6 +103,7 @@ struct AppFrame: View {
     private func deletePhoneData() {
         postVM.clearLocalState()
         eventVM.clearLocalState()
+        path = []
         selection = .feed
         viewModel.reset()
     }
