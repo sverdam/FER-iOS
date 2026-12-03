@@ -27,6 +27,20 @@ struct AppFrame: View {
                     .background(AppTheme.background)
                     .safeAreaInset(edge: .bottom) {
                         NavBar(selection: $selection)
+                            .background(alignment: .bottom) {
+                                LinearGradient(
+                                    stops: [
+                                        .init(color: AppTheme.background.opacity(0), location: 0.3),
+                                        .init(color: AppTheme.background.opacity(0.85), location: 0.55),
+                                        .init(color: AppTheme.background, location: 1)
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                                .padding(.top, -80)
+                                .ignoresSafeArea(edges: .bottom)
+                                .allowsHitTesting(false)
+                            }
                     }
             }
             .toolbar(.hidden, for: .navigationBar)

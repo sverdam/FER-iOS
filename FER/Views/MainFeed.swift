@@ -86,7 +86,7 @@ struct MainFeed: View {
                     .padding(.top, 20)
                 } else if filteredFeed.isEmpty {
                     Text(onlyFavorites && searchText.isEmpty
-                         ? "Aún no tienes favoritos"
+                         ? "Aún no has dado like a nada"
                          : "Sin resultados")
                         .foregroundStyle(.secondary)
                         .padding(.top, 40)
@@ -101,6 +101,9 @@ struct MainFeed: View {
         .refreshable {
             await reload()
         }
+        .toolbarBackground(AppTheme.headerBlue, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     private func reload() async {

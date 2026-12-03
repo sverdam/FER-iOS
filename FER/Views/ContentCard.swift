@@ -31,6 +31,13 @@ enum Content {
         case .event(let event): return event.hasLiked
         }
     }
+    
+    var eventBadge: Bool {
+        switch self {
+        case.post: return false
+        case.event: return true
+        }
+    }
 }
 
 struct ContentCard: View {
@@ -56,6 +63,19 @@ struct ContentCard: View {
                         }
                     }
                     .clipped()
+                
+                    .overlay(alignment: .topLeading) {
+                        if content.eventBadge {
+                            Text("Evento")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 6)
+                                .background(AppTheme.accentBlue.opacity(0.85), in: Capsule())
+                                .padding(12)
+                        }
+                    }
+                    
                     .overlay(alignment: .bottomTrailing) {
                         likeButton
                             .padding(12)

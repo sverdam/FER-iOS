@@ -30,68 +30,43 @@ struct PublicacionDetalle: View {
     }
 
     private func content(for post: Post) -> some View {
-        ZStack {
-            AppTheme.background
-                .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                ContentActionButtons(
-                    thumbnail: post.thumbnail,
-                    shareText: post.title ?? post.body,
-                    hasLiked: post.hasLiked
-                ) {
-                    viewModel.toggleLike(postId: post.id)
+        DetailLayout(
+            thumbnail: post.thumbnail,
+            shareText: post.title ?? post.body,
+            hasLiked: post.hasLiked,
+            onLike: { viewModel.toggleLike(postId: post.id) }
+        ) {
+            VStack(alignment: .leading, spacing: 8) {
+                if let title = post.title {
+                    Text(title)
+                        .font(.title3)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.primary)
                 }
 
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            if let title = post.title {
-                                Text(title)
-                                    .font(.title3)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(.primary)
-                            }
+                Text(dateText(for: post))
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
 
-                            Text(dateText(for: post))
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                        }
+            Divider().padding(.vertical, -8)
 
-                        Divider().padding(.vertical, -8)
+            if let description = post.description {
+                Text(description)
+                    .font(.body.weight(.medium))
+            }
 
-                        if let description = post.description {
-                            Text(description)
-                                .font(.body.weight(.medium))
-                        }
+            if !post.body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Text(post.body)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(4)
+            }
 
-                        if !post.body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                            Text(post.body)
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                                .lineSpacing(4)
-                        }
-
-                        ForEach(Array(post.attachments.enumerated()), id: \.offset) { _, attachment in
-                            attachmentView(attachment)
-                        }
-                    }
-                    .padding(24)
-                }
-                .background(AppTheme.surface)
-                .foregroundStyle(AppTheme.textPrimary)
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: 40,
-                        topTrailingRadius: 40
-                    )
-                )
-                .padding(.top, -40)
+            ForEach(Array(post.attachments.enumerated()), id: \.offset) { _, attachment in
+                attachmentView(attachment)
             }
         }
-        .ignoresSafeArea(edges: .top)
-        .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
     }
 
     private func dateText(for post: Post) -> String {
@@ -146,8 +121,7 @@ struct PublicacionDetalle: View {
             if let url = URL(string: video.url) {
                 Link(destination: url) {
                     Color(white: 0.1)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 260)
+                        .aspectRatio(16 / 9, contentMode: .fit)
                         .overlay {
                             if let thumb = video.thumbnailUrl ?? youTubeThumbnail(from: video.url) {
                                 AsyncImage(url: URL(string: thumb)) { result in
@@ -217,5 +191,5 @@ struct PublicacionDetalle: View {
 }
 
 #Preview {
-    PublicacionDetalle(viewModel: PostVM(), postId: 1) //SECAMBIO PARA STRAPI 
+    PublicacionDetalle(viewModel: PostVM(), postId: 1) //SECAMBIO PARA STRAPI
 }
