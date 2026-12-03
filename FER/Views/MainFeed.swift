@@ -87,7 +87,7 @@ struct MainFeed: View {
                 } else if filteredFeed.isEmpty {
                     Text(onlyFavorites && searchText.isEmpty
                          ? "Aún no has dado like a nada"
-                         : "Sin resultados")
+                         : "Sin resultados para “\(searchText)”")
                         .foregroundStyle(.secondary)
                         .padding(.top, 40)
                 }
