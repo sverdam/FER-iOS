@@ -12,6 +12,12 @@ enum NotificationPermission {
         }
     }
 
+    static func requestIfNotDetermined() async {
+        let center = UNUserNotificationCenter.current()
+        guard await center.notificationSettings().authorizationStatus == .notDetermined else { return }
+        _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+    }
+
     @MainActor
     static func requestOrOpenSettings() async {
         let center = UNUserNotificationCenter.current()

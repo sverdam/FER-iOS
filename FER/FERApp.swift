@@ -3,6 +3,8 @@ import UIKit
 
 @main
 struct FERApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         WindowGroup {
             TextSizeRoot()
